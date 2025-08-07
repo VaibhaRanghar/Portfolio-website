@@ -19,9 +19,6 @@ export default function ContactSection() {
     name: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<
-    ("error" | "success") | null
-  >(null);
 
   const socialLinks = [
     {
@@ -53,13 +50,11 @@ export default function ContactSection() {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
-      setSubmitStatus("error");
       console.error("Error. Enter your details carefully");
       return;
     }
     console.log(formData);
     setIsSubmitting(true);
-    setSubmitStatus(null);
 
     try {
       const response = await fetch("/api", {
@@ -73,23 +68,17 @@ export default function ContactSection() {
       const result = await response.json();
 
       if (result.success) {
-        setSubmitStatus("success");
+        toast.success(" Message sent successfully!");
         setFormData({ name: "", email: "", message: "" });
-        console.log(result);
       } else {
-        setSubmitStatus("error");
         console.error("Error:", result.error);
       }
     } catch (error) {
-      setSubmitStatus("error");
+      toast.error(" Failed to send message. Please try again.");
+
       console.error("Error:", error);
     } finally {
       setIsSubmitting(false);
-    }
-    if (submitStatus === "error") {
-      toast.error(" Failed to send message. Please try again.");
-    } else {
-      toast.success(" Message sent successfully!");
     }
   };
   const handleInputChange = (
@@ -211,7 +200,7 @@ export default function ContactSection() {
                 <Textarea
                   id="message"
                   name="message"
-                  placeholder="Tell me about your project..."
+                  placeholder="Type your message here..."
                   value={formData.message}
                   onChange={handleInputChange}
                   disabled={isSubmitting}

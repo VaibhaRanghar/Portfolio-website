@@ -1,11 +1,16 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+export async function GET() {
+  console.log("GET function called.");
+  return NextResponse.json({ success: true, message: "Data from get request" });
+}
+
 export async function POST(req: Request) {
   try {
     const { name, email, message } = await req.json();
 
-    // Validate input
+    // Here i have done INPUT VALIDATION.
     if (!name || !email || !message) {
       return NextResponse.json(
         { success: false, error: "Missing required fields" },
@@ -16,11 +21,8 @@ export async function POST(req: Request) {
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
-        type: "OAuth2",
         user: process.env.EMAIL_USER,
-        clientId: process.env.GOOGLE_CLIENT_ID,
-        clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-        refreshToken: process.env.GOOGLE_REFRESH_TOKEN,
+        pass: process.env.EMAIL_APP_PASSWORD, 
       },
     });
 
@@ -57,7 +59,7 @@ export async function POST(req: Request) {
         ---
         This message was sent from your portfolio contact form.
       `,
-      // Optional: Set reply-to as the sender's email
+      // This is optional: Here I have set reply-to as the sender's email
       replyTo: email,
     });
 
