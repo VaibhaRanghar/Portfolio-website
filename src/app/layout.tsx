@@ -2,6 +2,7 @@ import type React from "react";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import Navigation from "@/components/navigation";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -18,8 +19,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark">
-      <head></head>
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className}>
+        <Navigation />
+        <main className="min-h-screen bg-gradient-to-br pt-24 sm:pt-28 from-blue-500/10 via-transparent to-purple-500/10 text-white relative overflow-hidden">
+          {children}
+        </main>
+      </body>
     </html>
   );
 }

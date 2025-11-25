@@ -1,0 +1,11 @@
+[
+  {
+    "id": "1",
+    "title": "How I Boosted Lighthouse Score from 53 to 91 in Next.js",
+    "date": "2024-06-15",
+    "readingTime": 4,
+    "excerpt": "Fixed Tailwind purge paths, DaisyUI bloat, and Framer Motion overhead to unlock true Next.js CSS optimization.",
+    "tags": ["Next.js", "Performance", "TailwindCSS"],
+    "content": "Hi devs! \n\nI've been working with Next.js for quite some time, and recently something interesting happened.\n\nWhile working on a project for a startup called Explore Case, I ran a Lighthouse audit and saw a performance score of just 53. So, I opened the report to find out why — and it showed that a CSS file was increasing render-blocking time, along with a few other minor issues.\n\nThat got me curious. 🤔\n\nAfter digging deeper, I learned that Next.js actually separates CSS from JSX during build (or production) for better performance — serving only minimal, optimized styles to the browser. But in my case, it wasn’t able to do that.\n\nAfter debugging, I found the reasons:\n- Loose Tailwind purge paths\n- DaisyUI injecting unused global themes\n- Framer Motion animations loading entirely on the client\n\nBecause of these misconfigurations and unused features, Next.js wasn’t able to separate CSS from JSX properly. It ended up bundling CSS and JS together, sending everything to the client and forcing the browser to do extra processing — leading to poor performance.\n\nAfter fixing:\n- The configuration files\n- Removing unused features\n- Using simple CSS transitions instead of relying on Framer Motion everywhere\n- Optimizing images\n\nThe Lighthouse performance score jumped from **53 → 91 🚀**\n\n### What I learned:\nFixing real-world issues requires truly understanding your tools — not just remembering their syntax.\n\n**Explore Case** is a live project I’m actively improving — feel free to check it out and share your feedback!\n🔗 [explorecase.in](https://explorecase.in)\n\nIf you’re working on a Next.js project and facing low Lighthouse scores, feel free to DM me — I’d be happy to help!"
+  }
+]
