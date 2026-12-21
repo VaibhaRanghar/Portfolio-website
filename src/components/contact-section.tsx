@@ -50,10 +50,9 @@ export default function ContactSection() {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
-      console.error("Error. Enter your details carefully");
+      toast.error("Please fill in all fields.");
       return;
     }
-    console.log(formData);
     setIsSubmitting(true);
 
     try {
@@ -68,14 +67,13 @@ export default function ContactSection() {
       const result = await response.json();
 
       if (result.success) {
-        toast.success(" Message sent successfully!");
+        toast.success("Message sent successfully!");
         setFormData({ name: "", email: "", message: "" });
       } else {
-        console.error("Error:", result.error);
+        toast.error(result.error || "Failed to send message.");
       }
     } catch (error) {
-      toast.error(" Failed to send message. Please try again.");
-
+      toast.error("Failed to send message. Please try again.");
       console.error("Error:", error);
     } finally {
       setIsSubmitting(false);
@@ -99,14 +97,17 @@ export default function ContactSection() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gradient">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-blue-400 mb-3">
+            Contact
+          </p>
+          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-5 text-gradient">
             {"Let's"} Connect
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
-            {"You've"} got the <span className="text-blue-400">vision.</span>{" "}
-            {"I've"} got the <span className="text-yellow-400">skills.</span>{" "}
+          <p className="text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+            {"You've"} got the <span className="text-blue-400 font-medium">vision.</span>{" "}
+            {"I've"} got the <span className="text-amber-300 font-medium">skills.</span>{" "}
             {"Let's"} build something remarkable{" "}
-            <span className="text-red-400">together.</span>
+            <span className="text-rose-400 font-medium">together.</span>
           </p>
 
           {/* Prominent CTA Button */}
@@ -135,7 +136,7 @@ export default function ContactSection() {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <h3 className="text-2xl font-bold mb-6">Send a Message</h3>
+            <h3 className="font-display text-2xl font-bold tracking-tight mb-6">Send a Message</h3>
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <motion.div
@@ -145,7 +146,7 @@ export default function ContactSection() {
               >
                 <label
                   htmlFor="name"
-                  className="block text-sm font-medium text-gray-300 mb-2"
+                  className="block font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2"
                 >
                   Your Name
                 </label>
@@ -157,7 +158,7 @@ export default function ContactSection() {
                   value={formData.name}
                   onChange={handleInputChange}
                   disabled={isSubmitting}
-                  className="bg-gray-800/50 border-gray-600 focus:border-blue-400 text-white placeholder-gray-400"
+                  className="bg-white/[0.04] border-white/15 focus:border-blue-400 text-zinc-100 placeholder:text-zinc-500"
                   required
                 />
               </motion.div>
@@ -169,7 +170,7 @@ export default function ContactSection() {
               >
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-gray-300 mb-2"
+                  className="block font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2"
                 >
                   Your Email
                 </label>
@@ -181,7 +182,7 @@ export default function ContactSection() {
                   value={formData.email}
                   onChange={handleInputChange}
                   disabled={isSubmitting}
-                  className="bg-gray-800/50 border-gray-600 focus:border-blue-400 text-white placeholder-gray-400"
+                  className="bg-white/[0.04] border-white/15 focus:border-blue-400 text-zinc-100 placeholder:text-zinc-500"
                   required
                 />
               </motion.div>
@@ -193,7 +194,7 @@ export default function ContactSection() {
               >
                 <label
                   htmlFor="message"
-                  className="block text-sm font-medium text-gray-300 mb-2"
+                  className="block font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2"
                 >
                   Your Message
                 </label>
@@ -205,7 +206,7 @@ export default function ContactSection() {
                   onChange={handleInputChange}
                   disabled={isSubmitting}
                   rows={5}
-                  className="bg-gray-800/50 border-gray-600 focus:border-blue-400 text-white placeholder-gray-400 resize-none"
+                  className="bg-white/[0.04] border-white/15 focus:border-blue-400 text-zinc-100 placeholder:text-zinc-500 resize-none"
                   required
                 />
               </motion.div>
@@ -218,10 +219,10 @@ export default function ContactSection() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 flex items-center justify-center space-x-2 transition-all duration-300"
+                  className="w-full bg-blue-600 hover:bg-blue-500 text-white py-5 font-semibold tracking-tight flex items-center justify-center space-x-2 transition-all duration-300"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Send Message</span>
+                  <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
                 </Button>
               </motion.div>
             </form>
@@ -235,7 +236,9 @@ export default function ContactSection() {
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             <div className="glass-effect p-8 rounded-2xl">
-              <h3 className="text-2xl font-bold mb-6">Connect With Me</h3>
+              <h3 className="font-display text-2xl font-bold tracking-tight mb-6">
+                Connect With Me
+              </h3>
 
               <div className="grid grid-cols-2 gap-4">
                 {socialLinks.map((social, index) => (
@@ -244,7 +247,7 @@ export default function ContactSection() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex items-center space-x-3 p-4 glass-effect rounded-xl transition-all duration-300 ${social.color} group cursor-pointer`}
+                    className={`flex items-center space-x-3 p-4 glass-effect rounded-xl transition-all duration-300 text-zinc-200 ${social.color} group cursor-pointer`}
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={isInView ? { opacity: 1, scale: 1 } : {}}
                     transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
@@ -252,7 +255,7 @@ export default function ContactSection() {
                     whileTap={{ scale: 0.95 }}
                   >
                     <social.icon className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                    <span className="font-medium">{social.name}</span>
+                    <span className="text-sm font-medium">{social.name}</span>
                   </motion.a>
                 ))}
               </div>
@@ -264,10 +267,10 @@ export default function ContactSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.8 }}
             >
-              <h4 className="text-xl font-bold mb-4">
+              <h4 className="font-display text-xl font-bold tracking-tight mb-3">
                 {"Let's"} Build Something Amazing
               </h4>
-              <p className="text-gray-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
                 {"I'm"} always excited to work on new projects and collaborate
                 with passionate individuals. Whether you have a specific project
                 in mind or just want to explore possibilities, {"I'd"} love to

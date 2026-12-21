@@ -45,12 +45,12 @@ export default function ProjectCard({
         />
       </div>
 
-      <div className="p-6 relative z-10">
-        <h3 className="text-xl font-bold mb-3 group-hover:text-blue-400 transition-colors">
+      <div className="p-6 sm:p-7 relative z-10">
+        <h3 className="font-display text-xl font-bold tracking-tight text-zinc-100 mb-2.5 group-hover:text-blue-300 transition-colors">
           {project.title}
         </h3>
 
-        <p className="text-gray-300 mb-4 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-zinc-400 mb-5 leading-relaxed">
           {project.description}
         </p>
 
@@ -59,21 +59,24 @@ export default function ProjectCard({
             <Badge
               key={tech}
               variant="secondary"
-              className="bg-blue-500/20 text-blue-300 hover:bg-blue-500/30 transition-colors"
+              className="font-mono text-[11px] bg-blue-500/15 text-blue-300 border border-blue-400/20 hover:bg-blue-500/25 transition-colors"
             >
               {tech}
             </Badge>
           ))}
         </div>
 
-        <div className="flex space-x-4">
+        <div className="flex items-center gap-3">
           <Button
+            asChild
             variant="outline"
             size="sm"
-            className="border-gray-600 hover:bg-gray-800 bg-transparent transition-all duration-300"
+            className="border-white/15 text-zinc-200 hover:bg-white/10 hover:text-white bg-transparent transition-all duration-300"
           >
             <Link
               href={project.githubUrl}
+              target={project.githubUrl !== "#" ? "_blank" : undefined}
+              rel={project.githubUrl !== "#" ? "noopener noreferrer" : undefined}
               className="flex items-center space-x-2"
             >
               <Github className="w-4 h-4" />
@@ -82,11 +85,14 @@ export default function ProjectCard({
           </Button>
 
           <Button
+            asChild
             size="sm"
-            className="bg-blue-600 hover:bg-blue-700 transition-all duration-300"
+            className="bg-blue-600 hover:bg-blue-500 text-white transition-all duration-300"
           >
             <Link
               href={project.liveUrl}
+              target={project.liveUrl !== "#" ? "_blank" : undefined}
+              rel={project.liveUrl !== "#" ? "noopener noreferrer" : undefined}
               className="flex items-center space-x-2"
             >
               <ExternalLink className="w-4 h-4" />

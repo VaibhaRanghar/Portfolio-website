@@ -11,23 +11,28 @@ export default function AboutSection() {
     <section id="about" className="py-20 relative" ref={ref}>
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-14"
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gradient">About Me</h2>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-blue-400 mb-3">
+            About
+          </p>
+          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-gradient">
+            About Me
+          </h2>
         </motion.div>
 
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-3xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <div className="glass-effect p-8 rounded-2xl">
+            <div className="glass-effect p-8 sm:p-10 rounded-2xl">
               <motion.p
-                className="text-lg text-gray-300 leading-relaxed mb-6"
+                className="text-base sm:text-lg text-zinc-300 leading-[1.8] mb-6"
                 initial={{ opacity: 0 }}
                 animate={isInView ? { opacity: 1 } : {}}
                 transition={{ duration: 0.8, delay: 0.4 }}
@@ -39,7 +44,7 @@ export default function AboutSection() {
               </motion.p>
 
               <motion.p
-                className="text-lg text-gray-300 leading-relaxed mb-6"
+                className="text-base sm:text-lg text-zinc-300 leading-[1.8] mb-8"
                 initial={{ opacity: 0 }}
                 animate={isInView ? { opacity: 1 } : {}}
                 transition={{ duration: 0.8, delay: 0.6 }}
@@ -49,15 +54,15 @@ export default function AboutSection() {
               </motion.p>
 
               <motion.div
-                className="flex flex-wrap gap-4 text-sm text-gray-400"
+                className="flex flex-wrap gap-2.5 text-xs font-medium text-zinc-300"
                 initial={{ opacity: 0 }}
                 animate={isInView ? { opacity: 1 } : {}}
                 transition={{ duration: 0.8, delay: 0.8 }}
               >
-                <span>🎯 Problem Solver</span>
-                <span>🤝 Team Collaborator</span>
-                <span>⚡ Performance Focused</span>
-                <span>📚 Continuous Learner</span>
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5">🎯 Problem Solver</span>
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5">🤝 Team Collaborator</span>
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5">⚡ Performance Focused</span>
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5">📚 Continuous Learner</span>
               </motion.div>
             </div>
           </motion.div>

@@ -56,10 +56,13 @@ export default function ProjectsSection() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gradient">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-blue-400 mb-3">
+            Work
+          </p>
+          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4 text-gradient">
             Featured Projects
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto">
             A showcase of my recent work and technical expertise
           </p>
         </motion.div>

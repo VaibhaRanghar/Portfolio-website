@@ -19,17 +19,20 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center justify-center relative pt-20"
-    >
+      className="min-h-screen flex items-center justify-center relative pt-20">
       <div className="max-w-7xl mx-auto px-6 text-center relative z-10">
         <motion.div
-          className="mb-8"
+          className="mb-10"
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
+          <p className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/10 bg-white/[0.04] font-mono text-xs uppercase tracking-[0.2em] text-blue-300 mb-6">
+            Full-Stack Developer
+          </p>
+
           <motion.h1
-            className="text-6xl md:text-8xl font-bold mb-4"
+            className="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.035em] leading-[1.02] mb-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.5 }}
@@ -37,6 +40,7 @@ export default function HeroSection() {
             <span className="text-gradient">Vaibhav</span>
             <br />
             <motion.span
+              className="text-zinc-100"
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 1 }}
@@ -46,15 +50,16 @@ export default function HeroSection() {
           </motion.h1>
 
           <motion.p
-            className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto"
+            className="text-lg sm:text-xl md:text-2xl text-zinc-300 leading-relaxed mb-8 max-w-2xl mx-auto font-normal"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.2 }}
           >
-            Full-Stack Developer crafting{" "}
-            <span className="text-blue-400 font-semibold">
+            Building fast, thoughtful{" "}
+            <span className="text-blue-300 font-semibold">
               Modern Web Experiences
-            </span>
+            </span>{" "}
+            with React, Next.js, and TypeScript.
           </motion.p>
         </motion.div>
 
@@ -67,7 +72,7 @@ export default function HeroSection() {
           <Button
             onClick={scrollToContact}
             size="lg"
-            className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full text-lg font-semibold transition-all duration-300"
+            className="bg-blue-600 hover:bg-blue-500 text-white px-8 py-6 rounded-full text-base font-semibold tracking-tight transition-all duration-300"
           >
             {"Let's"} Work Together
           </Button>
@@ -75,7 +80,7 @@ export default function HeroSection() {
             variant="outline"
             size="lg"
             onClick={scrollToProjects}
-            className="border-gray-600 text-gray-300 hover:bg-gray-800 px-8 py-3 rounded-full bg-transparent transition-all duration-300"
+            className="border-white/15 text-zinc-200 hover:bg-white/10 hover:text-white px-8 py-6 rounded-full text-base font-medium tracking-tight bg-transparent transition-all duration-300"
           >
             View My Work
           </Button>

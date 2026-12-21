@@ -1,37 +1,68 @@
-// app/blogs/page.tsx
-import { getAllPosts } from "@/lib/blog-data";
+import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft, BookOpen } from "lucide-react";
+import {
+  formatBlogDate,
+  getAllPosts,
+  getAllTags,
+} from "@/lib/blog-data";
+import BlogListClient, {
+  type BlogListItem,
+} from "@/components/blog/blog-list-client";
+
+export const metadata: Metadata = {
+  title: "Blog — Vaibhav Ranghar",
+  description:
+    "Engineering notes, performance deep dives, and practical lessons on Next.js, React, TypeScript, and modern web development.",
+};
 
 export default function BlogPage() {
   const posts = getAllPosts();
+  const tags = getAllTags(posts);
+
+  const listItems: BlogListItem[] = posts.map((post) => ({
+    ...post,
+    formattedDate: formatBlogDate(post.date),
+  }));
 
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-8">Blog</h1>
-      <div className="space-y-6">
-        {posts.map((post) => (
-          <Link
-            href={`/blogs/${post.id}`}
-            key={post.id}
-            className="block group"
-          >
-            <h2 className="text-xl font-semibold text-blue-400 group-hover:underline">
-              {post.title}
-            </h2>
-            <p className="mt-2 text-gray-700">{post.excerpt}</p>
-            <div className="flex gap-2 mt-2">
-              {post.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs border-gray-600 bg-gray-800 text-white px-2 py-1 rounded"
-                >
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          </Link>
-        ))}
+    <section className="max-w-4xl mx-auto px-5 sm:px-6 pt-6 pb-24">
+      <div className="mb-8">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Back to portfolio
+        </Link>
       </div>
-    </div>
+
+      <header className="mb-10 sm:mb-12">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 font-mono text-xs uppercase tracking-[0.2em] text-blue-300 mb-4">
+          <BookOpen className="w-3.5 h-3.5" />
+          Writing &amp; Notes
+        </div>
+
+        <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gradient mb-4">
+          Blog
+        </h1>
+
+        <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+          Practical write-ups on debugging real-world performance bottlenecks,
+          Next.js architecture, and lessons learned while shipping web apps.
+        </p>
+      </header>
+
+      <Suspense
+        fallback={
+          <div className="glass-effect rounded-2xl p-8 text-sm text-zinc-400">
+            Loading articles...
+          </div>
+        }
+      >
+        <BlogListClient posts={listItems} tags={tags} />
+      </Suspense>
+    </section>
   );
 }

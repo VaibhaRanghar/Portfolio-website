@@ -1,0 +1,10 @@
+services:
+  portfolio:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app                    # Hot reload
+      - /app/node_modules         # Persistence + protection
+    environment:
+      - NODE_ENV=development

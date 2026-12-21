@@ -12,7 +12,7 @@ export default function LoadingScreen() {
     >
       <div className="text-center">
         <motion.div
-          className="text-4xl font-bold text-gradient mb-8"
+          className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-gradient mb-8"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}

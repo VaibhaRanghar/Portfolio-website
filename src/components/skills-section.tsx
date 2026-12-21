@@ -84,15 +84,18 @@ export default function SkillsSection() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.1 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gradient">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-blue-400 mb-3">
+            Stack
+          </p>
+          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4 text-gradient">
             Skills & Technologies
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto">
             Tech that builds. Skills that deliver.
           </p>
         </motion.div>
 
-        <div className="space-y-12">
+        <div className="space-y-14">
           {Object.entries(skillCategories).map(([category, skills]) => (
             <motion.div
               key={category}
@@ -100,14 +103,18 @@ export default function SkillsSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.1 }}
             >
-              <h3 className="text-2xl font-bold mb-8 text-center text-blue-400">
-                {category}
-              </h3>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+              <div className="flex items-center justify-center gap-4 mb-8">
+                <span className="h-px w-10 bg-white/10" />
+                <h3 className="font-mono text-xs uppercase tracking-[0.22em] text-blue-400">
+                  {category}
+                </h3>
+                <span className="h-px w-10 bg-white/10" />
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
                 {skills.map((skill) => (
                   <motion.div
                     key={skill.name}
-                    className="glass-effect p-6 rounded-xl text-center group hover:bg-white/5 transition-all duration-300 cursor-pointer"
+                    className="glass-effect p-6 rounded-xl text-center group hover:bg-white/[0.07] hover:border-white/15 transition-all duration-300 cursor-pointer"
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={isInView ? { opacity: 1, scale: 1 } : {}}
                     transition={{
@@ -124,7 +131,7 @@ export default function SkillsSection() {
                         className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
                       />
                     </div>
-                    <h4 className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">
+                    <h4 className="font-sans text-sm font-medium tracking-tight text-zinc-300 group-hover:text-white transition-colors">
                       {skill.name}
                     </h4>
                   </motion.div>

@@ -21,7 +21,9 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        sans: ["Schibsted Grotesk", "sans-serif"],
+        sans: ["var(--font-sans)", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
