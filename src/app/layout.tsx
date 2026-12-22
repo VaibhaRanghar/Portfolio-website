@@ -26,9 +26,36 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-website-uzzd.vercel.app"),
   title: "Vaibhav Ranghar — Full-Stack Developer",
   description:
     "Frontend-focused full-stack developer crafting performant, accessible web experiences with React, Next.js, and TypeScript.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Vaibhav Ranghar",
+    title: "Vaibhav Ranghar — Full-Stack Developer",
+    description:
+      "Frontend-focused full-stack developer crafting performant, accessible web experiences with React, Next.js, and TypeScript.",
+    images: [
+      {
+        url: "/explore-case.png",
+        width: 1200,
+        height: 630,
+        alt: "Vaibhav Ranghar — Full-Stack Developer Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Vaibhav Ranghar — Full-Stack Developer",
+    description:
+      "Frontend-focused full-stack developer crafting performant, accessible web experiences with React, Next.js, and TypeScript.",
+    images: ["/explore-case.png"],
+  },
   verification: {
     google: "hj-QFtclia11XATdlK_tILivI4DIGJN8ucY7VPkXOug",
   },

@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, BookOpen } from "lucide-react";
@@ -15,6 +14,22 @@ export const metadata: Metadata = {
   title: "Blog — Vaibhav Ranghar",
   description:
     "Engineering notes, performance deep dives, and practical lessons on Next.js, React, TypeScript, and modern web development.",
+  alternates: {
+    canonical: "/blogs",
+  },
+  openGraph: {
+    type: "website",
+    url: "/blogs",
+    title: "Blog — Vaibhav Ranghar",
+    description:
+      "Engineering notes, performance deep dives, and practical lessons on Next.js, React, TypeScript, and modern web development.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog — Vaibhav Ranghar",
+    description:
+      "Engineering notes, performance deep dives, and practical lessons on Next.js, React, TypeScript, and modern web development.",
+  },
 };
 
 export default function BlogPage() {
@@ -54,15 +69,7 @@ export default function BlogPage() {
         </p>
       </header>
 
-      <Suspense
-        fallback={
-          <div className="glass-effect rounded-2xl p-8 text-sm text-zinc-400">
-            Loading articles...
-          </div>
-        }
-      >
-        <BlogListClient posts={listItems} tags={tags} />
-      </Suspense>
+      <BlogListClient posts={listItems} tags={tags} />
     </section>
   );
 }

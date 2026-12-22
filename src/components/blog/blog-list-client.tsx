@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   Calendar,
@@ -23,15 +22,16 @@ interface BlogListClientProps {
 }
 
 export default function BlogListClient({ posts, tags }: BlogListClientProps) {
-  const searchParams = useSearchParams();
-  const initialTag = searchParams.get("tag");
-
   const [query, setQuery] = useState("");
-  const [selectedTag, setSelectedTag] = useState<string | null>(initialTag);
+  const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
   useEffect(() => {
-    setSelectedTag(searchParams.get("tag"));
-  }, [searchParams]);
+    const params = new URLSearchParams(window.location.search);
+    const tagFromUrl = params.get("tag");
+    if (tagFromUrl) {
+      setSelectedTag(tagFromUrl);
+    }
+  }, []);
 
   const filteredPosts = useMemo(() => {
     const q = query.trim().toLowerCase();

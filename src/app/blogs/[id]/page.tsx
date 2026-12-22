@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
@@ -35,12 +36,23 @@ export async function generateMetadata({
   return {
     title: `${post.title} — Vaibhav Ranghar`,
     description: post.excerpt,
+    authors: [{ name: "Vaibhav Ranghar" }],
+    alternates: {
+      canonical: `/blogs/${post.id}`,
+    },
     openGraph: {
       title: post.title,
       description: post.excerpt,
+      url: `/blogs/${post.id}`,
       type: "article",
       publishedTime: post.date,
+      authors: ["Vaibhav Ranghar"],
       tags: post.tags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
     },
   };
 }
@@ -64,9 +76,66 @@ export default async function PostPage({
 
   const formattedDate = formatBlogDate(post.date);
   const hasToc = headings.length >= 2;
+  const siteUrl = "https://portfolio-website-uzzd.vercel.app";
+
+  const blogPostingSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    author: {
+      "@type": "Person",
+      name: "Vaibhav Ranghar",
+      url: siteUrl,
+    },
+    publisher: {
+      "@type": "Person",
+      name: "Vaibhav Ranghar",
+      url: siteUrl,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/blogs/${post.id}`,
+    },
+    keywords: post.tags.join(", "),
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: `${siteUrl}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: `${siteUrl}/blogs`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: `${siteUrl}/blogs/${post.id}`,
+      },
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <ReadingProgress />
 
       <div
@@ -112,9 +181,13 @@ export default async function PostPage({
           <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/10">
             <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-zinc-400">
               <div className="flex items-center gap-2.5">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-500 font-display text-xs font-bold text-white">
-                  VR
-                </span>
+                <Image
+                  src="/logo.png"
+                  alt="Vaibhav Ranghar"
+                  width={28}
+                  height={28}
+                  className="h-7 w-7 rounded-full object-cover ring-1 ring-white/15"
+                />
                 <span className="font-medium text-zinc-200">
                   Vaibhav Ranghar
                 </span>
