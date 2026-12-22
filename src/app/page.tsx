@@ -5,7 +5,7 @@ import ProjectsSection from "@/components/projects-section";
 import ContactSection from "@/components/contact-section";
 import { Toaster } from "react-hot-toast";
 
-const SITE_URL = "https://portfolio-website-uzzd.vercel.app";
+const SITE_URL = "https://vaibhav-ranghar-portfolio.vercel.app";
 
 const personSchema = {
   "@context": "https://schema.org",

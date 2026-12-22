@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-website-uzzd.vercel.app"),
+  metadataBase: new URL("https://vaibhav-ranghar-portfolio.vercel.app"),
   title: "Vaibhav Ranghar — Full-Stack Developer",
   description:
     "Frontend-focused full-stack developer crafting performant, accessible web experiences with React, Next.js, and TypeScript.",

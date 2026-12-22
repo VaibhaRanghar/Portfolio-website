@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
     ],
-    sitemap: "https://portfolio-website-uzzd.vercel.app/sitemap.xml",
+    sitemap: "https://vaibhav-ranghar-portfolio.vercel.app/sitemap.xml",
   };
 }

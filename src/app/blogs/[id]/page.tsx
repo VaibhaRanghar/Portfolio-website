@@ -76,7 +76,7 @@ export default async function PostPage({
 
   const formattedDate = formatBlogDate(post.date);
   const hasToc = headings.length >= 2;
-  const siteUrl = "https://portfolio-website-uzzd.vercel.app";
+  const siteUrl = "https://vaibhav-ranghar-portfolio.vercel.app";
 
   const blogPostingSchema = {
     "@context": "https://schema.org",
